@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KNARDA VDP — New Submission</title>
+  <link rel="stylesheet" href="assets/css/variables.css"/>
+  <link rel="stylesheet" href="assets/css/reset.css"/>
+  <link rel="stylesheet" href="assets/css/base.css"/>
+  <link rel="stylesheet" href="assets/css/layout.css"/>
+  <link rel="stylesheet" href="assets/css/components.css"/>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header container">
+    <a href="dashboard.html" class="logo"><img src="assets/images/kaeda-logo.jpg" alt="KNARDA Logo"/>
+    <nav class="nav" id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="new-submission.html" class="active">Submit VDP</a></li>
+        <li><a href="submissions.html">Submissions</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="auth">
+      <a href="login.html" class="btn btn-secondary">Logout</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+  </header>
+
+  <!-- MAIN: New Submission Form -->
+  <main class="container">
+    <h2>New Value Chain Submission</h2>
+    <form id="vdpForm" class="validate">
+      <!-- 1. Value Chain -->
+      <div class="form-group">
+        <label for="valueChain">Value Chain</label>
+        <select id="valueChain" name="valueChain" required>
+          <option value="">-- Select --</option>
+          <option value="production">Production</option>
+          <option value="marketing">Marketing</option>
+          <option value="processing">Processing</option>
+        </select>
+      </div>
+
+      <!-- Production Section -->
+      <div id="productionSection" style="display:none;">
+        <div class="form-group">
+          <label for="productionType">Production Type</label>
+          <select id="productionType" name="productionType">
+            <option value="">-- Select --</option>
+            <option value="crop">Crop</option>
+            <option value="livestock">Livestock</option>
+            <option value="fishery">Fishery</option>
+          </select>
+        </div>
+
+        <!-- Crop -->
+        <fieldset id="cropSection" style="display:none;" class="form-group">
+          <legend>Crops</legend>
+          <label><input type="checkbox" name="crops" value="maize"/> Maize</label>
+          <label><input type="checkbox" name="crops" value="sorghum"/> Sorghum</label>
+          <label><input type="checkbox" name="crops" value="millet"/> Millet</label>
+          <label><input type="checkbox" name="crops" value="rice"/> Rice</label>
+          <label><input type="checkbox" name="crops" value="wheat"/> Wheat</label>
+          <label><input type="checkbox" name="crops" value="others"/> Others</label>
+        </fieldset>
+
+        <!-- Livestock -->
+        <fieldset id="livestockSection" style="display:none;" class="form-group">
+          <legend>Livestock</legend>
+          <label><input type="checkbox" name="livestock" value="large"/> Large Ruminant</label>
+          <label><input type="checkbox" name="livestock" value="small"/> Small Ruminant</label>
+          <label><input type="checkbox" name="livestock" value="poultry"/> Poultry</label>
+          <label><input type="checkbox" name="livestock" value="others"/> Others</label>
+        </fieldset>
+
+        <!-- Fishery -->
+        <fieldset id="fisherySection" style="display:none;" class="form-group">
+          <legend>Fishery</legend>
+          <label><input type="checkbox" name="fishery" value="fishery"/> Fishery</label>
+        </fieldset>
+      </div>
+
+      <!-- Marketing Section -->
+      <fieldset id="marketingSection" style="display:none;" class="form-group">
+        <legend>Marketing</legend>
+        <label><input type="checkbox" name="marketing" value="agro-dealers"/> Agro Dealers</label>
+        <label><input type="checkbox" name="marketing" value="seeds"/> Seeds</label>
+        <label><input type="checkbox" name="marketing" value="grains"/> Grains</label>
+        <label><input type="checkbox" name="marketing" value="vegetables"/> Vegetables</label>
+        <label><input type="checkbox" name="marketing" value="small-ruminant"/> Small Ruminant</label>
+        <label><input type="checkbox" name="marketing" value="large-ruminant"/> Large Ruminant</label>
+        <label><input type="checkbox" name="marketing" value="poultry"/> Poultry</label>
+        <label><input type="checkbox" name="

@@ -1,0 +1,29 @@
+/* Box sizing & remove default padding/margins */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove list styles */
+ul, ol {
+  list-style: none;
+}
+
+/* Remove default link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Ensure images don’t overflow */
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Body defaults */
+html, body {
+  height: 100%;
+  width: 100%;
+}

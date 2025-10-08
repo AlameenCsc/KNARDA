@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KNARDA VDP — Reports</title>
+
+  <link rel="stylesheet" href="assets/css/variables.css"/>
+  <link rel="stylesheet" href="assets/css/reset.css"/>
+  <link rel="stylesheet" href="assets/css/base.css"/>
+  <link rel="stylesheet" href="assets/css/layout.css"/>
+  <link rel="stylesheet" href="assets/css/components.css"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header container">
+    <a href="dashboard.html" class="logo">
+      <img src="assets/images/kaeda-logo.jpg" alt="KNARDA Logo"/>
+    </a>
+    <nav class="nav" id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="new-submission.html">Submit VDP</a></li>
+        <li><a href="submissions.html">Submissions</a></li>
+        <li><a href="reports.html" class="active">Reports</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="auth">
+      <a href="login.html" class="btn btn-secondary">Logout</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      &#9776;
+    </button>
+  </header>
+
+  <main class="container" style="margin:4rem 0;">
+    <h1>Reports &amp; Analytics</h1>
+
+    <section style="margin-bottom:3rem;">
+      <h2>Submission Status Breakdown</h2>
+      <div class="card" style="max-width:600px; margin:auto;">
+        <canvas id="statusChart"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h2>Monthly Submission Trend</h2>
+      <div class="card" style="max-width:800px; margin:auto;">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© 2025 KNARDA — Kano State Agricultural and Rural Development Authority</p>
+  </footer>
+
+  <script defer src="assets/js/nav.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const statusCtx = document.getElementById('statusChart').getContext('2d');
+      new Chart(statusCtx, {
+        type: 'pie',
+        data: {
+          labels: ['Pending', 'Approved', 'Rejected'],
+          datasets: [{
+            data: [45, 120, 30],
+            backgroundColor: ['#f59e0b', '#10b981', '#ef4444']
+          }]
+        },
+        options: { responsive: true }
+      });
+
+      const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+      new Chart(monthlyCtx, {
+        type: 'line',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          datasets: [{
+            label: 'Submissions',
+            data: [12,15,20,18,25,30,28,22,19,24,27,31],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59,130,246,0.2)',
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
